@@ -102,8 +102,7 @@ elif [ -x /usr/lib/git-core/git-credential-libsecret ] && \
      busctl --user list 2>/dev/null | grep -q org.freedesktop.secrets; then
     git config --global credential.helper libsecret
 else
-    echo "WARNING: no secret store found; falling back to plaintext credential storage"
-    git config --global credential.helper store
+    echo "WARNING: no secret store found; Git will prompt for credentials when needed"
 fi
 
 # Clone all repos
